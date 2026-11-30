@@ -1,0 +1,24 @@
+const API_BASE_URL = "http://localhost:4000/api/v1";
+
+export default async function serverFetch({
+    endpoint,
+    method = "GET",
+    baseUrl = API_BASE_URL,
+    body
+}) {
+    const response = await fetch(baseUrl + endpoint, {
+        method,
+        headers: {
+            "Content-Type": "application/json"
+        }, body: JSON.stringify(body)
+    });
+
+    const contentType = response.headers.get("content-type");
+    if (!contentType.includes("application/json"))
+        throw new Error("API_BODY_NOT_JSON");
+    const json = await response.json();
+
+    return json;
+
+}
+
