@@ -1,8 +1,9 @@
 "use server";
 import { loginFormSchema } from "@/library/schemas";
 import serverFetch from "@/library/server-fetch";
+import { redirect } from "next/navigation";
 import z from "zod";
-
+import { cookies } from "next/headers";
 export default async function loginAction(prevState, formData) {
 
 
@@ -31,8 +32,14 @@ export default async function loginAction(prevState, formData) {
 
 
     console.log(data);
-    return {
-        message: "Login lykkedes"
-    };
+
+    const cookieStore = await cookies();
+    cookieStore.set("token", data.token, {
+        maxAge: 3600,
+        sameSite: "strict",
+        httpOnly: true,
+    });
+
+    redirect("/admin");
 
 }

@@ -4,12 +4,12 @@ import { getAdoptSectionById } from "@/data-access-layer/adopt"
 import NewsletterForm from "@/components/forms/newsletter-form"
 
 
-const [abouts, heroBanner, ctaBanner] = await Promise.all(
-  [getAllAbouts(), getAdoptSectionById(1), getAdoptSectionById(2)]
-);
 
 
-export default function Home() {
+export default async function Home() {
+  const [abouts, heroBanner, ctaBanner] = await Promise.all(
+    [getAllAbouts(), getAdoptSectionById(1), getAdoptSectionById(2)]
+  );
 
   return (
     <>
