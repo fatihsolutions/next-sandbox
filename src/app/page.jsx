@@ -13,9 +13,9 @@ export default function Home() {
 
   return (
     <>
-      <BlockSection backgroundImage={heroBanner.asset.url}>
-        <h1 className="text-white col-span-12">{heroBanner.title}</h1>
-        <p className="col-span-12">{heroBanner.content}</p>
+      <BlockSection backgroundImage={heroBanner?.asset?.url}>
+        <h1 className="text-white col-span-12">{heroBanner?.title}</h1>
+        <p className="col-span-12">{heroBanner?.content}</p>
 
       </BlockSection >
       <BlockSection>
@@ -30,9 +30,9 @@ export default function Home() {
         }
         <NewsletterForm />
       </BlockSection>
-      <BlockSection className="text-white" backgroundImage={ctaBanner.asset.url}>
-        <h1 className="col-span-12">{ctaBanner.title}</h1>
-        <p className="col-span-12">{ctaBanner.content}</p>
+      <BlockSection className="text-white" backgroundImage={ctaBanner?.asset.url}>
+        <h1 className="col-span-12">{ctaBanner?.title}</h1>
+        <p className="col-span-12">{ctaBanner?.content}</p>
 
       </BlockSection >
     </>
