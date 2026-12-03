@@ -1,25 +1,38 @@
+import { headers } from "next/headers";
+
 const API_BASE_URL = "http://localhost:4000/api/v1";
 
 export default async function serverFetch({
     endpoint,
     method = "GET",
-    baseUrl = API_BASE_URL,
-    body
+    body = undefined,
+    authorization = undefined
 }) {
+
+
     console.log("API URL:", baseUrl + endpoint);
-    const response = await fetch(baseUrl + endpoint, {
+    const endpointToFetch = endpoint.startsWith("http") ? endpoint : API_BASE_URL + endpoint;
+
+    const response = await fetch(endpointToFetch, {
         method,
-        headers: {
-            "Content-Type": "application/json"
-        }, body: JSON.stringify(body)
+        ...(method === "POST" && {
+            headers: {
+                "content-type": "application/json",
+                authorization
+            },
+            body: body
+        })
     });
 
-    const contentType = response.headers.get("content-type");
-    if (!contentType?.includes("application/json"))
-        throw new Error("API_BODY_NOT_JSON");
-    const json = await response.json();
+    if (!response.ok)
+        throw new Error("API_RESPONSE_NOT_OK")
 
-    return json;
+
+    const contentType = response.headers.get("content-type");
+    if (contentType && contentType.includes("application/json"))
+        return await response.json();
+
+    return true;
 
 }
 

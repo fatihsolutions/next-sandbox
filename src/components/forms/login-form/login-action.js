@@ -18,27 +18,34 @@ export default async function loginAction(prevState, formData) {
         };
     }
 
-    const data = await serverFetch({
-        baseUrl: "http://localhost:4000",
-        endpoint: "/auth/token",
-        method: "POST",
-        body: {
-            username,
-            password
-        }
+    try {
 
-    })
+        const data = await serverFetch({
+
+            endpoint: "http://localhost:4000/auth/token",
+            method: "POST",
+            body: {
+                username,
+                password
+            }
+
+
+        })
+
+        const cookieStore = await cookies();
+        cookieStore.set("token", data.token, {
+            maxAge: 3600,
+            sameSite: "strict",
+            httpOnly: true,
+        });
+    } catch (error) {
+        console.log(error)
+
+
+    }
 
 
 
-    console.log(data);
-
-    const cookieStore = await cookies();
-    cookieStore.set("token", data.token, {
-        maxAge: 3600,
-        sameSite: "strict",
-        httpOnly: true,
-    });
 
     redirect("/admin");
 
