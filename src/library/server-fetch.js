@@ -6,6 +6,7 @@ export default async function serverFetch({
     baseUrl = API_BASE_URL,
     body
 }) {
+    console.log("API URL:", baseUrl + endpoint);
     const response = await fetch(baseUrl + endpoint, {
         method,
         headers: {
@@ -14,7 +15,7 @@ export default async function serverFetch({
     });
 
     const contentType = response.headers.get("content-type");
-    if (!contentType.includes("application/json"))
+    if (!contentType?.includes("application/json"))
         throw new Error("API_BODY_NOT_JSON");
     const json = await response.json();
 
